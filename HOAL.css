@@ -1,0 +1,329 @@
+/* ==========================================================================
+   CONFIGURACIÓN GENERAL DEL LIENZO CREMA
+   ========================================================================== */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: #f7ede2 !important;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ==========================================================================
+   LLUVIA DE CORAZONES DE FONDO (BIEN REPARTIDA Y ALEATORIA)
+   ========================================================================== */
+.lluvia-estatica {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+        .corazon-css {
+            position: absolute !important;
+            top: -900px !important; /* Los subimos muchísimo al cielo para que entren suaves */
+            width: 800px !important; /* Tamaño verdaderamente monstruoso y notorio */
+            height: 800px !important;
+            opacity: 0.35 !important; /* Más notorios y marcados en el fondo crema */
+            display: block !important;
+            animation: bajarLluvia linear infinite !important;
+        }
+
+        @keyframes bajarLluvia {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.35; }
+            90% { opacity: 0.35; }
+            100% { transform: translateY(180vh) rotate(360deg); opacity: 0; } /* Caen mucho más abajo */
+        }
+
+/* Distribución horizontal fija y velocidades escalonadas para monitor 1080p */
+.c1 { left: 5vw; animation-duration: 4s; animation-delay: 0s; }
+.c2 { left: 15vw; animation-duration: 5s; animation-delay: 1.5s; }
+.c3 { left: 25vw; animation-duration: 3.5s; animation-delay: 2.5s; }
+.c4 { left: 35vw; animation-duration: 4.5s; animation-delay: 0.5s; }
+.c5 { left: 45vw; animation-duration: 6s; animation-delay: 1s; }
+.c6 { left: 55vw; animation-duration: 4s; animation-delay: 3s; }
+.c7 { left: 65vw; animation-duration: 5.5s; animation-delay: 0.2s; }
+.c8 { left: 75vw; animation-duration: 3.8s; animation-delay: 1.8s; }
+.c9 { left: 85vw; animation-duration: 4.8s; animation-delay: 0.8s; }
+.c10 { left: 93vw; animation-duration: 4.2s; animation-delay: 2s; }
+
+/* ==========================================================================
+   ESTRUCTURA DEL SOBRE CORAZÓN CENTRAL
+   ========================================================================== */
+.interfaz-sobre {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    /* overflow: hidden;  <-- ESTA LÍNEA DEBE ESTAR BORRADA PARA QUE LA CARTA PUEDA SALIR DEL SOBRE */
+}
+
+.sobre-corazon {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+.mitad-izquierda {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mitad-derecha {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: right center;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* TEXTO INTERNO DEL CORAZÓN (TE AMO) */
+.texto-indicador {
+    position: absolute;
+    color: #ffffff;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
+    z-index: 30;
+    pointer-events: none;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    transition: opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   LA TARJETA DE LA CARTA (OCULTA ATRÁS)
+   ========================================================================== */
+        /* La animación de deslizamiento original integrada en el HTML */
+        .interfaz-sobre .carta-contenido {
+            transform: translateY(180px) scale(0.85);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s ease-out;
+        }
+
+        .abierto .carta-contenido {
+            transform: translateY(0) scale(1) !important;
+            opacity: 1 !important;
+            z-index: 40 !important;
+        }
+
+
+
+.titulo-carta {
+    font-size: 1.9rem;
+    color: #3d2f26;
+    margin-bottom: 20px;
+    font-family: 'Georgia', serif;
+}
+
+.texto-carta {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #6b584c;
+    text-align: justify;
+    max-height: 330px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.texto-carta::-webkit-scrollbar { width: 4px; }
+.texto-carta::-webkit-scrollbar-thumb { background: #6b584c; border-radius: 10px; }
+
+/* ==========================================================================
+   ESTADOS ACTIVOS DE ANIMACIÓN AL DAR CLIC
+   ========================================================================== */
+.abierto .mitad-izquierda {
+    transform: translateX(-140px) rotateY(-55deg);
+    opacity: 0;
+}
+
+.abierto .mitad-derecha {
+    transform: translateX(140px) rotateY(55deg);
+    opacity: 0;
+}
+
+.abierto .texto-indicador {
+    opacity: 0;
+}
+
+.abierto .carta-contenido {
+    opacity: 1 !important;
+    /* Sube deslizándose al centro de la pantalla y toma su tamaño real */
+    transform: translateY(0) scale(1) !important;
+    z-index: 40 !important;
+}
+
+
+/* ==========================================================================
+   CONFETI EXPLOSIVO EN 360 GRADOS
+   ========================================================================== */
+.confeti-corazon {
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 99999;
+    user-select: none;
+}
+        /* ==========================================
+           BOTONES DE CORAZÓN GRANDES, BONITOS Y ELÁSTICOS
+           ========================================== */
+        .corazon-interactivo-grande {
+            position: fixed;
+            width: 175px; /* Tamaño más grande, notorio e imponente */
+            height: 175px;
+            z-index: 999;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0);
+            /* Transición suave para cuando quitas el mouse regrese a su tamaño original sin cortes */
+            transition: opacity 0.5s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Estado activo cuando brotan del sobre */
+        .corazon-interactivo-grande.activo {
+            opacity: 1;
+            transform: scale(1);
+            animation: flotarEfectoLento 3.5s ease-in-out infinite alternate;
+        }
+
+        .corazon-interactivo-grande svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            /* Sombra rojiza difuminada para darle volumen en 3D y que no se vea seco */
+            filter: drop-shadow(0 10px 20px rgba(230, 57, 70, 0.35));
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+        }
+
+        .corazon-interactivo-grande span {
+            position: relative;
+            z-index: 10;
+            color: #ffffff;
+            font-size: 1rem; /* Letra un pelo más grande y legible */
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-align: center;
+            pointer-events: none;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* === EFECTO INTERACTIVO PREMIUM AL PASAR EL MOUSE (HOVER) === */
+        .corazon-interactivo-grande:hover {
+            /* Al pasar el mouse se infla como globo de forma elástica y se detiene la animación de flotado */
+            animation-play-state: paused;
+        }
+
+        .corazon-interactivo-grande:hover svg {
+            transform: scale(1.22) rotate(3deg); /* Se agranda un 22% y gira un pelo de lado */
+            filter: drop-shadow(0 15px 25px rgba(230, 57, 70, 0.5)); /* La sombra brilla más */
+        }
+
+        @keyframes flotarEfectoLento {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-18px); } /* Balanceo suave tipo nube */
+        }
+
+        /* ==========================================
+           SECCIÓN DE MÚSICA INTERACTIVA
+           ========================================== */
+        .panel-musica {
+            position: absolute;
+            width: 440px;
+            height: 520px;
+            background-color: #ffffff;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(74, 59, 50, 0.15);
+            padding: 30px;
+            box-sizing: border-box;
+            text-align: center;
+            z-index: 5;
+            opacity: 0;
+            transform: translateY(200px) scale(0.9);
+            pointer-events: none;
+            transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease-out;
+        }
+
+        .panel-musica.activo {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            z-index: 45;
+            pointer-events: auto;
+        }
+
+        .titulo-musica { font-size: 1.6rem; color: #3d2f26; margin-bottom: 5px; font-family: 'Georgia', serif; }
+        .subtitulo-musica { font-size: 0.9rem; color: #e63946; font-weight: bold; margin-bottom: 25px; }
+        .area-carta-interna { width: 100%; display: flex; align-items: center; gap: 15px; margin-top: 15px; }
+        
+        .caja-texto-novia {
+            flex: 1;
+            height: 180px;
+            background-color: #fcf8f2;
+            border: 2px dashed #e63946;
+            border-radius: 15px;
+            padding: 15px;
+            font-family: 'Arial', sans-serif;
+            font-size: 1rem;
+            color: #6b584c;
+            resize: none;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .corazon-pulsa-aqui {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .corazon-pulsa-aqui svg {
+            position: absolute;
+            width: 100%; height: 100%;
+            filter: drop-shadow(0 6px 12px rgba(230, 57, 70, 0.3));
+        }
+
+        .corazon-pulsa-aqui span {
+            position: relative;
+            z-index: 5;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            pointer-events: none;
+            line-height: 1.3;
+        }
+
+        .corazon-pulsa-aqui:hover {
+            transform: scale(1.18) rotate(-5deg);
+        }
